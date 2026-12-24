@@ -1,58 +1,58 @@
 # Are We Lost?
 
-简体中文 · [English](README.en.md)
+English · [简体中文](README.zh-CN.md)
 
-> 我们只是想让新人学会报销，怎么聊着聊着，开始比较录屏软件了？
+> We set out to help new hires file their first expense report. How did we end up comparing screen recorders?
 
-**Are We Lost?** 是一个给 AI 助手用的 Skill。在长对话里，它帮你找回最初的目标，弄清做到哪一步，再判断手头这件事还值不值得继续。
+**Are We Lost?** is an agent skill for long conversations. It helps you recover the goal, see where the work stands, and decide whether the current task is still worth doing.
 
-有时候，AI 完全按你说的做了。可你们一起选的方向，还合适吗？
+Your assistant may have followed every instruction. Would you still choose the plan you made together?
 
-## 试试看
+## Try it
 
-在 Codex 的一段已有对话里输入 `$are-we-lost`，也可以带上最让你困惑的那句话。
+Type `$are-we-lost` in an ongoing Codex conversation, or add the part you're unsure about.
 
 ```text
-$are-we-lost 我记得我们已经定了方案。现在是在等我拍板，还是还有东西没验证？
+$are-we-lost I thought we picked a solution. Are you waiting on me, or is there still something we need to verify?
 ```
 
-### 同一个问题，两种答案
+### One question, two answers
 
-拿开头的录屏软件举例。假设我们要让新人在周五前独立完成第一次报销，指南初稿已经写好。
+Take the screen recorder question. New hires need to file an expense report on their own by Friday. The first draft of the guide is ready.
 
-**如果录视频只是随口提过的想法**，助手可能会这样回答。
+**If a video only came up as a possibility**, the assistant might say this.
 
-> 现在该找一位新人试用指南了。我们开始比较录屏软件，是因为你提过以后也许可以录个视频。周五要验收的是新人能否自己报销。先请一位新人照着初稿操作，记下他第一次卡住的地方。你现在不用选软件。
+> You're ready to test the guide with a new hire. We started comparing recorders because you mentioned making a video someday. Friday's test is whether someone can file an expense report unaided. Ask one new hire to follow the draft and note the first place they get stuck. You can skip the software decision for now.
 
-**如果你们已经确认远程培训必须交付带字幕的视频**，判断就会改变。
+**If remote onboarding now requires a captioned video**, the recommendation changes.
 
-> 我们还在正轨上。挑工具是为了解决字幕交付问题。先用现有工具试录一分钟，检查字幕能否导出。能导出，就可以结束选型，回到指南试用。
+> We're on track. The question is whether you can deliver captions. Record one minute with the tool you already have and try exporting the captions. If that works, stop comparing tools and get back to testing the guide.
 
-## 安装到 Codex
+## Install for Codex
 
-使用 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 安装到当前用户的所有项目，需要 Node.js 和 npx。
+With Node.js and npx available, use the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) to install for your user across projects.
 
 ```bash
 npx skills add read2001/are-we-lost --skill are-we-lost -g -a codex
 ```
 
-也可以[下载仓库 ZIP](https://github.com/read2001/are-we-lost/archive/refs/heads/main.zip)，解压后把 [`skills/are-we-lost`](skills/are-we-lost) 整个文件夹复制到 `~/.agents/skills/`。只在一个项目使用时，复制到该项目的 `.agents/skills/`。两种安装方式任选一种。
+For a manual install, [download the repository ZIP](https://github.com/read2001/are-we-lost/archive/refs/heads/main.zip), unzip it, and copy the entire [`skills/are-we-lost`](skills/are-we-lost) folder into `~/.agents/skills/`. For one project only, use that project's `.agents/skills/` directory. Choose just one installation method.
 
-在 Codex 中输入 `$`，选择 **Are We Lost?**。如果暂时没出现，可以重启 Codex。[查看 Codex 的技能说明](https://learn.chatgpt.com/docs/build-skills)
+Type `$` in Codex and select **Are We Lost?**. If it doesn't appear, restart Codex. [Codex skills guide](https://learn.chatgpt.com/docs/build-skills)
 
-## 什么时候用
+## When to use it
 
-| 你想问 | 它会帮你核对 |
+| Ask | What the assistant checks |
 | --- | --- |
-| 隔了一周，之前停在哪儿了？ | 已经做完的、只讨论过的、还没验收的，分别有哪些。 |
-| 我们为什么钻进这个细节？ | 哪个决定引出了它，解决后会影响什么。 |
-| 会不会是我把你带偏了？ | 双方的判断和原计划依赖哪些前提，今天还成立吗。 |
-| 准备改 TODO 了，先看看全局？ | 哪些工作要保留、改序或搁置，哪些决定需要你来做。 |
+| I've been away for a week. Where were we? | What was discussed, what actually shipped, and what still needs review. |
+| Why are we so deep into this detail? | Which decision led here and what the answer would change. |
+| Did I steer us in the wrong direction? | Whether the assumptions behind your suggestions, the assistant's advice, and the original plan still hold. |
+| Can we take stock before revising the TODO list? | What to keep, reorder, or set aside, and which decisions need you. |
 
-## 它能看到什么
+## What it can see
 
-它先看当前可用的对话，必要时查阅助手有权限读取的计划和实际产出。如果关键记录缺失，它会说明哪些结论还无法确认。单独调用时默认只读，不会自行改写计划或启动任务。
+It starts with the conversation available to the assistant and can consult relevant plans and work products it has permission to read. It should flag gaps in the evidence. Invoked on its own, the skill defaults to read-only review and leaves edits and new tasks to you to authorize.
 
-你可以直接阅读[完整指令](skills/are-we-lost/SKILL.md)。Skill 里没有可执行脚本。
+The [instructions](skills/are-we-lost/SKILL.md) are written in Chinese and ask the assistant to reply in your language. The skill contains no executable scripts.
 
-[MIT 许可证](LICENSE)
+[MIT License](LICENSE)
