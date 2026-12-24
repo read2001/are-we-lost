@@ -1,0 +1,4 @@
+interface:
+  display_name: "Are We Lost?"
+  short_description: "找回整个任务的进度和来由，检查方向，分清已定事项和下一步"
+  default_prompt: "请用 $are-we-lost 帮我回到整个任务，讲清我们走到了哪一步、为什么在做这件事，以及接下来要决定什么。"
