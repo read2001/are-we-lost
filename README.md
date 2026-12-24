@@ -2,31 +2,25 @@
 
 English · [简体中文](README.zh-CN.md)
 
-> We set out to help new hires file their first expense report. How did we end up comparing screen recorders?
+> I followed every step. I just can't remember what problem we're trying to solve.
 
 **Are We Lost?** is an agent skill for long conversations. It helps you recover the goal, see where the work stands, and decide whether the current task is still worth doing.
 
-Your assistant may have followed every instruction. Would you still choose the plan you made together?
+In an ongoing Codex conversation, type `$are-we-lost` on its own or add the question that's been bothering you.
 
-## Try it
+## How did a suggestion become a decision?
 
-Type `$are-we-lost` in an ongoing Codex conversation, or add the part you're unsure about.
+**You** · `$are-we-lost`
 
-```text
-$are-we-lost I thought we picked a solution. Are you waiting on me, or is there still something we need to verify?
-```
+Yesterday I asked if caching might help. Today you're waiting for me to pick a Redis eviction policy. Did we ever figure out why the page takes six seconds to load?
 
-### One question, two answers
+**Assistant**
 
-Take the screen recorder question. New hires need to file an expense report on their own by Friday. The first draft of the guide is ready.
-
-**If a video only came up as a possibility**, the assistant might say this.
-
-> You're ready to test the guide with a new hire. We started comparing recorders because you mentioned making a video someday. Friday's test is whether someone can file an expense report unaided. Ask one new hire to follow the draft and note the first place they get stuck. You can skip the software decision for now.
-
-**If remote onboarding now requires a captioned video**, the recommendation changes.
-
-> We're on track. The question is whether you can deliver captions. Record one minute with the tool you already have and try exporting the captions. If that works, stop comparing tools and get back to testing the guide.
+> **You can put the Redis decision on hold.** You asked whether caching might help. I put “add Redis” on the TODO list, and we spent the next few turns designing it.
+>
+> The goal was to see the task list within **2 seconds** of opening a project. In yesterday's trace, the browser waited **5.4 seconds** before it even requested the list. The API responded in **180 ms**. Even an instant response would have missed the target.
+>
+> We've narrowed down where the delay is. We still need to find out what the page was waiting for before it sent that request.
 
 ## Install for Codex
 
@@ -39,6 +33,20 @@ npx skills add read2001/are-we-lost --skill are-we-lost -g -a codex
 For a manual install, [download the repository ZIP](https://github.com/read2001/are-we-lost/archive/refs/heads/main.zip), unzip it, and copy the entire [`skills/are-we-lost`](skills/are-we-lost) folder into `~/.agents/skills/`. For one project only, use that project's `.agents/skills/` directory. Choose just one installation method.
 
 Type `$` in Codex and select **Are We Lost?**. If it doesn't appear, restart Codex. [Codex skills guide](https://learn.chatgpt.com/docs/build-skills)
+
+## Why are we doing this again?
+
+**You** · `$are-we-lost`
+
+I've been away for a week. Didn't we pick the new model? Why are we running the old one again?
+
+**Assistant**
+
+> **We picked the model. Now we're checking a claim for the paper.** Did switching models make the support bot more accurate?
+>
+> Take the question “How long do I have to return an order?” The old bot said seven days. That's what its outdated guide said. Before we tested the new model, we replaced that guide. The new bot correctly said 30 days.
+>
+> Would the old model also get it right with the current guide? We're rerunning the same questions to find out. If the scores tie, we can't credit the model switch for the improvement we saw. You don't need to pick a model again.
 
 ## When to use it
 
@@ -53,6 +61,6 @@ Type `$` in Codex and select **Are We Lost?**. If it doesn't appear, restart Cod
 
 It starts with the conversation available to the assistant and can consult relevant plans and work products it has permission to read. It should flag gaps in the evidence. Invoked on its own, the skill defaults to read-only review and leaves edits and new tasks to you to authorize.
 
-The [instructions](skills/are-we-lost/SKILL.md) are written in Chinese and ask the assistant to reply in your language. The skill contains no executable scripts.
+The [instructions](skills/are-we-lost/SKILL.md) ask the assistant to reply in your language. The skill contains no executable scripts.
 
 [MIT License](LICENSE)

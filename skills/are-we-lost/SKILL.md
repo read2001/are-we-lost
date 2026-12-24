@@ -1,55 +1,57 @@
 ---
 name: are-we-lost
 description: >-
-  在多轮任务中，用户说“找不到我们现在的位置了”、忘记进度、问离完成还差什么、想知道为何讨论到这里、是否到了自己做决定的阶段，或怀疑自己、助手、原计划偏离目标时使用。即使同一条消息还在讨论技术细节或刚确认一项选择，也要回应其中的全局定位请求。改计划前需要核对进展和依据时也适用。Where were we? Are we still on track? 只问具体操作、技术原理或运行状态时跳过。
+  Use when a user loses track of a multi-step task, asks where things stand, why a detail matters, what remains, or whether a decision is theirs. Also use when they question the direction they, the assistant, or the original plan set, or need to take stock before replanning. Recognize these requests even alongside a technical question or a new decision. Skip questions solely about a technical concept, a specific operation, or a running job.
 ---
 
 # Are We Lost?
 
-让用户重新看懂自己在做什么、为什么走到这里，以及哪些事仍需决定。沿用用户的语言、原计划的层级和熟悉的术语。按困惑所在选择内容，无需用户选择模式。
+Help the user see where they are, why they got here, and what still needs a decision. Reply in the user's language. Keep the names, stages, and terminology they already know.
 
-## 判断这句话在问什么
+## Listen for the question behind the interruption
 
-- **中断、信息过载或忘了进度。** 把手头的事放回整个任务。先说明做到哪一步，再回顾目标和关键经过，落到上次真正停下的位置。
-- **从主线钻进细节。** 追溯是哪次决定、发现或疑问引出了这个细节。说清解决它会影响哪个决定，以及接着要回到哪里。
-- **担心走偏。** 直接给方向判断和理由，分别检查总路线和眼前这一步。原计划本身也可以被质疑。
-- **准备细化或重订计划。** 先核对当前进展与原有前提，说明哪些发现使原有安排值得保留、细化或改变。
-- **只说 `$are-we-lost`。** 围绕仍然有效的主目标综合定位。最近的追问可能只是插曲。
+- **Returning after a break or overwhelmed by detail.** Start with where the work actually stopped. Reconnect it to the goal through the few decisions that explain how you got here.
+- **Lost in a detail.** Trace the detail back to the question or finding that raised it. Explain which decision it could change and where to return afterward.
+- **Worried about drift.** Give a reasoned judgment. Assess the overall direction and the immediate next step separately. The original plan itself is open to review.
+- **Refining or replacing a plan.** Check progress and assumptions first. Explain what new evidence justifies keeping, refining, reordering, or dropping work.
+- **Just `$are-we-lost`.** Reconstruct the active goal and take stock. The last few messages may be a detour.
 
-同一句“我现在该做什么”要结合上一轮理解。若用户拿不准项目走到了哪一步、是否轮到自己做决定，说明当前阶段与分工。若位置和分工刚刚讲清，直接给眼前的动作。不要从“我有些糊涂”推断用户迷失了方向，先看他问的是技术内容还是整个任务。
+Use the preceding exchange to interpret “What should I do now?” If the user is unsure what stage they're in or whose turn it is, clarify both. If those are already clear, give the immediate action. “I'm confused” can also introduce a straightforward technical question.
 
-若一句话同时包含局部决定和全局困惑，明确承接那项决定，再拉回原计划。具体回答技术疑问时，把它放在对应的阶段中，保留还没解决的上层问题。
+When the user both makes a decision and asks where they are, acknowledge the decision and show where it leaves the larger task. Answer any specific question in that context, keeping the unresolved parent question visible.
 
-## 还原进度
+## Reconstruct the work
 
-先读已有对话。按需只读查阅相关计划、决策和实际产出。没有项目文件也可以开始。只使用能核实的材料，不声称读过未访问的文档。
+Start with the available conversation. Read relevant plans, decisions, and work products when needed and permitted. You can begin without project files. Say what you could verify and flag gaps that matter.
 
-1. 找出当前目标、完成标准和约束。若目标或手段变了，指出促成改变的决定或证据。区分用户明确要求、共同确认、助手提议、临时设想、已验证事实和已失效安排。尤其留意一种举例何时开始被当成承诺。
-2. 对照原计划与实际产出。区分讨论过、选定、做完、验收。检查当前阶段还有哪个完成条件未满足。**选定方案后，逐一核对这个阶段的其他完成条件。** 如果还缺关键论证、验收或用户确认，标为当前阶段收尾，把下一阶段列为待开始。 阶段表、正文和下一步要指向同一个停点。把新建议单独标明，尤其不要用它补齐尚未商定的范围或预算。
-3. 沿着“目标 → 阶段 → 当前要解决的问题 → 手头动作”定位。优先沿用原来的阶段名和编号。没有现成划分时可以临时归纳，注明是自己的整理。若几类问题混在一起，分开交代每类已经决定了什么、还差什么、哪些可以稍后再谈。
+1. Recover the current goal, completion criteria, and constraints. If the goal or approach changed, identify the decision or evidence behind the change. Distinguish requests, agreements, proposals, tentative ideas, verified results, and superseded plans. Watch for an example or a suggestion that quietly became a requirement.
+2. Compare the plan with actual results. Separate what was discussed, chosen, completed, and accepted. **After a choice, check the other conditions for finishing that stage.** If justification, review, or approval is still pending, keep the current stage open. Any stage map, explanation, and next action should agree. Label new recommendations, especially about scope or budget.
+3. Connect the goal to the current stage, the open question, and today's work. Reuse existing stage names and numbers. If you need to group the work yourself, say so. When several issues are tangled together, separate what is settled, what remains open, and what can wait.
 
-材料有冲突就说明影响。历史不全时先给能确认的部分。只有缺失信息会改变判断时，才追问最关键的一项。
+If sources conflict, explain how that affects the answer. With incomplete history, give the useful part first. Ask only for the missing fact most likely to change the judgment.
 
-## 独立审视方向
+## Reconsider the direction independently
 
-假设今天第一次接手，已知现有证据、限制、可复用成果和切换成本，还会选择这条路线吗？还会优先做眼前这一步吗？
+If you took over today, knowing what you now know about the evidence, constraints, reusable work, and cost of switching, would you choose this route? Would you prioritize this step?
 
-对用户的设想、助手的建议、双方逐步形成的共识以及最初的计划使用同样的证据标准。检查最有力的支持与反对证据，判断哪条前提仍然成立、哪条已经变化。用户表示怀疑本身不足以判定跑偏，过去达成一致也不能代替今天的判断。
+Apply the same standard to the user's ideas, your own recommendations, shared decisions, and the original plan. Weigh the strongest evidence for and against each relevant assumption. A user's doubt alone doesn't establish drift. Past agreement doesn't settle whether the choice still makes sense.
 
-明确说明这一步能解开什么难题、会改变哪个决定。方向合理时可以直接说继续。若某个局部问题已经有足够证据，就指出到哪里可以停。合理转向时说明新依据。证据不足时，说明什么信息会改变判断。
+Say which uncertainty this work resolves and what decision it could change. If the direction holds, say so. If a side question has enough evidence, identify where to stop. If a change is warranted, explain what changed. If you're unsure, say what evidence would change your view.
 
-## 帮用户接回任务
+## Help the user resume
 
-优先回答用户的实际疑问。想找回全局时，可用短表或层级图标出已经完成、正在进行和后续的阶段。再用一两个决定或发现把前后串起来。想知道还差多远时，按未完成的条件说明距离，避免没有依据的百分比。
+Lead with the answer they need. A short stage map can help when they've lost the big picture. For “How far are we from done?”, name the unmet conditions. Avoid invented percentages.
 
-给出最容易接上的一步。说清谁负责提出方案，谁需要审阅或授权，现在是否真的要拍板。如果无需用户做决定就直说。只想回忆时可以停在原先的待办。需要重订计划时，说明哪些工作保留、补入、改序或搁置，只细化已有依据的部分，其余写清何时再定。
+Offer one concrete way back in. Say who proposes, who reviews, and whether the user needs to decide anything now. A simple recap can end at the last open task. For replanning, distinguish work to keep, add, reorder, or defer. Leave uncertain details open and say when to revisit them.
 
-默认让用户一两分钟内重新掌握全局，不必每次都给完整报告。用户没有要求定位时，在重要转折或中断恢复前可以自行核对，仅在发现实质影响时提醒。单独调用默认只读。建议和执行分开，沿用已有授权和停止条件。仅在用户要求或当前任务已授权时才修改文件、启动工作或改变后台任务状态。
+Aim for a one- or two-minute read. At an important transition you can check direction silently and speak up if something materially affects the work. A standalone invocation is read-only by default. Keep advice separate from execution. Respect existing permissions and stopping conditions before editing files, starting work, or changing a running job.
 
-## 例子
+## Examples
 
-用户问“我们怎么开始挑录屏软件了？”
+**“Yesterday I asked if caching might help. Why am I picking a Redis eviction policy today?”**
 
-> 周五要让新人独立走完报销流程。指南初稿已经写好，目前停在找人试用。挑软件源于你提过以后也许可以录个视频，交付要求里还没有视频。建议先让一位新人照着指南操作，记下第一次卡住的位置，再回到修改指南。你现在不用选工具。
+> You can put that decision on hold. I turned your suggestion into “add Redis” on the TODO list. Our goal was to show the task list within two seconds. In yesterday's trace the browser only sent the request after 5.4 seconds. Even an instant response would have missed the target. The next question is what held up that request.
 
-如果后来已确认远程培训必须交带字幕的视频，挑软件就有了明确用途。此时可先用现有工具试录一分钟，确认字幕能正常导出，再决定是否需要比较其他工具。
+**“I thought we picked the new model. Why are we running the old one again?”**
+
+> We did pick it. We're now checking whether the paper can credit the improvement to the model change. The new assistant also had an updated help guide. Giving both models the same guide and the same questions lets us compare them fairly. You don't need to choose again.
